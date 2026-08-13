@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+    <style>
+       *
+       {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+        body{
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container{
+            width: 470px;
+            background: #262626;
+            padding: 40px;
+            border-radius: 4px;
+        }
+        .container h2{
+            text-align: center;
+            color: yellow;
+            font-weight: 50px;
+        }
+        form input{
+            width: 100%;
+            height: 50px;
+            margin-bottom: 30px;
+            padding-left: 15px;
+            background-color: gray;
+            color: black;
+            
+        }
+        form input::placeholder{
+            color: black;
+        }
+        .link{
+           text-align: right;
+           margin-bottom: 30px;
+        }
+        .link a{
+            text-decoration: none;
+            color: yellow;
+            font-size: 20px;
+        }
+        button{
+            width: 100%;
+            height: 50px;
+            border-radius: 3px;
+            background-color: gray;
+            color: black;
+            padding: 20px;
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+<body>
+   <div class="container">
+    <h2>SIGN UP</h2>
+    <form onsubmit="signup(event)" action="">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="mail id" placeholder="Mail id" required>
+        <input type="text" name="password" placeholder="Password" required>
+        <div class="link">
+            <a href="signin.html">Sign in</a>
+        </div>
+        <button type="Submit" value="Sign up" >Submit</button>
+    </form>
+   </div>
+   <script>
+    function signup(event) {
+        event.preventDefault();
+        var name = document.querySelector('input[name="name"]').value;
+        var username = document.querySelector('input[name="username"]').value;
+        var email = document.querySelector('input[name="mail id"]').value;
+        var password = document.querySelector('input[name="password"]').value;
+        if (name && username && email && password) {
+            localStorage.setItem("username",JSON.stringify({name,username,email,password}));
+            window.location.href = "signin.html";
+        } else {
+           alert ("please fill all the fields");
+        }
+    }
+   </script>
+    
+    
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    body{
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        h1 {
+            color: gray;
+            font-size: 25px;
+            text-align: center; 
+        }
+
+        span {
+            color: yellow;
+            font-size: 50px;
+            margin: 0px 10px;
+        }
+
+        p {
+            font-size: 36px;
+            color: gray;
+        }
+
+   </style>
+</head>
+<body>
+   <div id="welcome-message"></div>
+</body>
+<script>
+    
+    const storedData = localStorage.getItem("username");
+    if (storedData){
+        const parseData = JSON.parse(storedData);
+        const storedUsername = parseData.username;
+        document.getElementById('welcome-message').innerHTML = `
+                <h1>Welcome <span>${storedUsername}</span></h1>
+                <p>We are glad to have you here!</p>
+            `;
+    } else {
+        alert("user not found. please login first!");
+        window.location.href = "index.html";
+    }
+
+</script>
+</html>
